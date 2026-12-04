@@ -66,7 +66,7 @@ for sh,items in bysheet.items():
             # 既存値(EDR No.4のみ追記)
             ws=wb[sh]; old=ws.cell(r,14).value
         if old and str(old).strip():
-            t=str(old).rstrip()+"\n-------------------------------------------------------------\n【2026/11/25 追加回答（案）】\n"+t
+            t=str(old).rstrip()+"\n-------------------------------------------------------------\n【"+(sys.argv[4] if len(sys.argv)>4 else "2026/11/25")+" 追加回答（案）】\n"+t
         s=c.get('s') if c is not None else None
         if c is None:
             # 列順に挿入

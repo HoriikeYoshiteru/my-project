@@ -55,7 +55,7 @@ for sh in plan['sheets']:
     if sh.get('new_cols'):
         hc,ec=sh['new_cols']; prev=sh['prev_col']
         h=rows[hr]
-        for col,title in ((hc,'Honda判断'),(ec,'Honda判断の根拠')):
+        for col,title in ((hc,sh.get('titles',('Honda判断','Honda判断の根拠'))[0]),(ec,sh.get('titles',('Honda判断','Honda判断の根拠'))[1])):
             c=getcell(h,f'{col}{hr}',style_from=f'{prev}{hr}'); setval(c,title,wrap=True)
     else:
         h=rows[hr]; c=getcell(h,f'{ec}{hr}',style_from=f'{hc}{hr}'); 
@@ -70,6 +70,13 @@ for sh in plan['sheets']:
         setval(cell,it['decision'])
         e=getcell(r,f'{ec}{it["row"]}',style_from=style_ref); setval(e,it['evidence'])
         log.append(('ok',sh['sheet'],it['row']))
+        if it.get('span',1)>1:
+            mc=root.find(q('mergeCells'))
+            if mc is None:
+                mc=etree.Element(q('mergeCells')); sd.addnext(mc)
+            for col in (hc,ec):
+                m=etree.SubElement(mc,q('mergeCell')); m.set('ref',f"{col}{it['row']}:{col}{it['row']+it['span']-1}")
+            mc.set('count',str(len(mc)))
     # dimension
     dm=root.find(q('dimension'))
     if dm is not None:

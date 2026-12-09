@@ -68,6 +68,7 @@ for sh in plan['sheets']:
         old=cell.find(q('is')) is not None or cell.find(q('v')) is not None
         if old and not sh.get('overwrite'): log.append(('skip-existing',sh['sheet'],it['row'])); continue
         setval(cell,it['decision'])
+        if sh.get('only_decision'): log.append(('ok',sh['sheet'],it['row'])); continue
         e=getcell(r,f'{ec}{it["row"]}',style_from=style_ref); setval(e,it['evidence'])
         log.append(('ok',sh['sheet'],it['row']))
         if it.get('span',1)>1:
